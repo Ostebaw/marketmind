@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketMind — Competitor Intelligence</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy-900: #070e1c;
+      --navy-800: #0d1a30;
+      --navy-700: #122040;
+      --navy-600: #1a2f58;
+      --navy-500: #243d70;
+      --accent:   #3b82f6;
+      --accent-lo: #1d4ed8;
+      --accent-hi: #60a5fa;
+      --emerald:  #10b981;
+      --amber:    #f59e0b;
+      --rose:     #f43f5e;
+      --text-pri: #f1f5f9;
+      --text-sec: #94a3b8;
+      --text-muted: #64748b;
+      --border:   rgba(255,255,255,0.08);
+      --card-bg:  rgba(255,255,255,0.03);
+      --hover-bg: rgba(59,130,246,0.08);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--navy-900);
+      color: var(--text-pri);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ─────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-700) 60%, #0f2550 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% -10%, rgba(59,130,246,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at -10% 110%, rgba(16,185,129,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+      gap: 2rem;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(59,130,246,0.4);
+    }
+
+    .logo-mark svg { width: 22px; height: 22px; }
+
+    .brand-text h1 {
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-pri);
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-sec);
+      font-weight: 400;
+      margin-top: 2px;
+      letter-spacing: 0.01em;
+    }
+
+    .header-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent-hi);
+      white-space: nowrap;
+    }
+
+    .header-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+      box-shadow: 0 0 6px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── HERO STRIP ─────────────────────────────────── */
+    .hero-strip {
+      background: var(--navy-800);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 2rem 2rem;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--text-pri);
+    }
+
+    .hero-copy h2 span {
+      background: linear-gradient(90deg, var(--accent-hi), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-copy p {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-sec);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: right;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-pri);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ── MAIN ───────────────────────────────────────── */
+    main {
+      flex: 1;
+      padding: 2.5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ── TOOLBAR ────────────────────────────────────── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .result-count {
+      font-size: 0.8rem;
+      color: var(--text-sec);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.2rem 0.75rem;
+      font-weight: 500;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 320px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.875rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 1rem 0.6rem 2.5rem;
+      color: var(--text-pri);
+      font-family: var(--font);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #search::placeholder { color: var(--text-muted); }
+
+    #search:focus {
+      border-color: rgba(59,130,246,0.5);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    }
+
+    /* ── TABLE CARD ─────────────────────────────────── */
+    .table-card {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead tr {
+      background: var(--navy-700);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 0.875rem 1.25rem;
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+
+    th:hover { color: var(--text-sec); }
+
+    th .th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    th .sort-icon {
+      opacity: 0.35;
+      transition: opacity 0.15s;
+    }
+
+    th:hover .sort-icon { opacity: 0.7; }
+    th.sorted .sort-icon { opacity: 1; color: var(--accent-hi); }
+    th.sorted { color: var(--accent-hi); }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(59,130,246,0.11); }
+    tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 rgba(59,130,246,0.55); }
+    tbody tr.hidden { display: none; }
+
+    td {
+      padding: 1.1rem 1.25rem;
+      vertical-align: middle;
+      color: var(--text-pri);
+      transition: box-shadow 0.15s;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      flex-shrink: 0;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    /* Company cell */
+    .company-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .company-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .company-name {
+      font-weight: 600;
+      color: var(--text-pri);
+      line-height: 1.2;
+    }
+
+    .company-domain {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Year pill */
+    .year-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-sec);
+    }
+
+    /* Funding bar */
+    .funding-cell { min-width: 140px; }
+
+    .funding-amount {
+      font-weight: 600;
+      color: var(--text-pri);
+      margin-bottom: 5px;
+    }
+
+    .funding-bar-track {
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .funding-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent-lo), var(--accent-hi));
+      transition: width 0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Employee badge */
+    .emp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 500;
+      color: var(--text-sec);
+    }
+
+    .emp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Product tag */
+    .product-tag {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    /* Description */
+    .desc-cell {
+      color: var(--text-sec);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      max-width: 260px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .empty-state.visible { display: block; }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--navy-800);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-sec);
+    }
+
+    .footer-logo {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      border-radius: 5px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--text-sec); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ── CHART ──────────────────────────────────────── */
+    .chart-section { margin-top: 2rem; }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-card {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem 2rem 1.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 296px;
+    }
+
+    /* ── DRAWER ─────────────────────────────────────── */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: 500px;
+      max-width: 100vw;
+      background: var(--navy-800);
+      border-left: 1px solid var(--border);
+      z-index: 101;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+      overflow: hidden;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--navy-700);
+      flex-shrink: 0;
+    }
+
+    .drawer-co { display: flex; align-items: center; gap: 0.875rem; }
+
+    .drawer-avatar {
+      width: 44px; height: 44px;
+      border-radius: 11px;
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 0.9rem; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .drawer-name { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
+    .drawer-domain { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+
+    .drawer-close {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid; place-items: center;
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .drawer-close:hover { background: rgba(255,255,255,0.06); color: var(--text-pri); }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .drawer-body::-webkit-scrollbar { width: 4px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+    .drawer-section-label {
+      font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-muted); margin-bottom: 0.75rem;
+    }
+
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+
+    .swot-cell {
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.875rem;
+    }
+
+    .swot-cell-label {
+      font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em;
+      margin-bottom: 0.55rem;
+    }
+
+    .swot-cell ul { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+
+    .swot-cell li {
+      font-size: 0.79rem; color: var(--text-sec);
+      line-height: 1.45; padding-left: 0.8rem; position: relative;
+    }
+    .swot-cell li::before { content: '–'; position: absolute; left: 0; color: var(--text-muted); }
+
+    .metric-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.625rem; }
+
+    .metric-card {
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.875rem;
+    }
+
+    .metric-val { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-pri); line-height: 1; }
+    .metric-lbl { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.4rem; }
+    .metric-chg { font-size: 0.73rem; font-weight: 600; margin-top: 0.35rem; }
+
+    .timeline-wrap { position: relative; height: 170px; }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 700px) {
+      .hero-inner { flex-direction: column; align-items: flex-start; }
+      .stats-row { flex-direction: row; gap: 1.5rem; }
+      .stat { text-align: left; }
+      .toolbar { flex-direction: column; align-items: flex-start; }
+      .search-wrapper { width: 100%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <img id="heroImg" src="hero.png" alt="MarketMind hero" style="display:block;width:100%;height:200px;object-fit:cover;">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 17L8 10L12 14L16 7L19 11" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="19" cy="11" r="2" fill="white" opacity="0.9"/>
+          <circle cx="3" cy="17" r="2" fill="white" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>MarketMind</h1>
+        <p>Know your competition, own your market</p>
+      </div>
+    </div>
+    <div class="header-badge">Live intelligence feed</div>
+  </div>
+</header>
+
+<!-- HERO STRIP -->
+<div class="hero-strip">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h2>Competitor <span>Intelligence</span> Dashboard</h2>
+      <p>Track funding rounds, headcount growth, and product positioning across your competitive landscape — updated in real time.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Companies tracked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">$617M</div>
+        <div class="stat-label">Total funding</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">3,340</div>
+        <div class="stat-label">Total employees</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="section-label">Landscape overview</span>
+      <span class="result-count" id="result-count">5 companies</span>
+    </div>
+    <div class="search-wrapper">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="search" placeholder="Search companies, products, descriptions…" autocomplete="off" spellcheck="false" />
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table id="comp-table">
+        <thead>
+          <tr>
+            <th data-col="name"><span class="th-inner">Company<svg class="sort-icon" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".4"/></svg></span></th>
+            <th data-col="year" style="text-align:center"><span class="th-inner">Founded<svg class="sort-icon" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".4"/></svg></span></th>
+            <th data-col="funding"><span class="th-inner">Funding<svg class="sort-icon" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".4"/></svg></span></th>
+            <th data-col="employees"><span class="th-inner">Employees<svg class="sort-icon" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".4"/></svg></span></th>
+            <th data-col="product"><span class="th-inner">Key Product<svg class="sort-icon" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".4"/></svg></span></th>
+            <th data-col="score"><span class="th-inner">Market Score<svg class="sort-icon" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".4"/></svg></span></th>
+            <th data-col="desc"><span class="th-inner">Description</span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">⊘</div>
+      <p>No companies match your search. Try a different keyword.</p>
+    </div>
+  </div>
+
+  <!-- FUNDING CHART -->
+  <div class="chart-section">
+    <div class="chart-header">
+      <div class="toolbar-left">
+        <span class="section-label">Funding comparison</span>
+        <span class="result-count">Total raised · USD millions</span>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-canvas-wrap">
+        <canvas id="fundingChart"></canvas>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo"></div>
+      MarketMind
+    </div>
+    <div class="footer-links">
+      <a href="#">Export CSV</a>
+      <a href="#">API Access</a>
+      <a href="#">Documentation</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="footer-copy">© 2026 MarketMind Inc. Data refreshed daily.</div>
+  </div>
+</footer>
+
+<!-- DEEP DIVE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true">
+  <div class="drawer-top">
+    <div class="drawer-co">
+      <div class="drawer-avatar" id="ddAvatar"></div>
+      <div>
+        <div class="drawer-name" id="ddName"></div>
+        <div class="drawer-domain" id="ddDomain"></div>
+      </div>
+    </div>
+    <button class="drawer-close" id="drawerClose" aria-label="Close panel">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div>
+      <div class="drawer-section-label">SWOT Analysis</div>
+      <div class="swot-grid" id="ddSwot"></div>
+    </div>
+    <div>
+      <div class="drawer-section-label">Key Metrics</div>
+      <div class="metric-cards" id="ddMetrics"></div>
+    </div>
+    <div>
+      <div class="drawer-section-label">Funding Timeline</div>
+      <div class="timeline-wrap"><canvas id="timelineChart"></canvas></div>
+    </div>
+  </div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script>
+  const MAX_FUNDING = 250;
+
+  const companies = [
+    {
+      name: 'Nexora',
+      domain: 'nexora.io',
+      initials: 'NX',
+      avatarGrad: ['#3b82f6', '#6366f1'],
+      year: 2018,
+      funding: 210,
+      employees: 940,
+      empColor: '#10b981',
+      product: 'CRM Suite',
+      productColor: { bg: 'rgba(59,130,246,0.15)', text: '#60a5fa' },
+      desc: 'AI-native CRM that predicts churn and surfaces next-best-action recommendations for enterprise sales teams.',
+    },
+    {
+      name: 'Velostack',
+      domain: 'velostack.dev',
+      initials: 'VS',
+      avatarGrad: ['#f59e0b', '#ef4444'],
+      year: 2020,
+      funding: 88,
+      employees: 420,
+      empColor: '#f59e0b',
+      product: 'DevOps Platform',
+      productColor: { bg: 'rgba(245,158,11,0.15)', text: '#fcd34d' },
+      desc: 'Unified CI/CD and infrastructure orchestration platform built for multi-cloud Kubernetes deployments at scale.',
+    },
+    {
+      name: 'Prismly',
+      domain: 'prismly.com',
+      initials: 'PR',
+      avatarGrad: ['#8b5cf6', '#ec4899'],
+      year: 2019,
+      funding: 145,
+      employees: 680,
+      empColor: '#a78bfa',
+      product: 'BI & Analytics',
+      productColor: { bg: 'rgba(139,92,246,0.15)', text: '#c4b5fd' },
+      desc: 'Self-serve business intelligence with natural-language querying, enabling any analyst to explore data without writing SQL.',
+    },
+    {
+      name: 'Orbify',
+      domain: 'orbify.app',
+      initials: 'OR',
+      avatarGrad: ['#10b981', '#06b6d4'],
+      year: 2021,
+      funding: 52,
+      employees: 210,
+      empColor: '#34d399',
+      product: 'Project OS',
+      productColor: { bg: 'rgba(16,185,129,0.15)', text: '#6ee7b7' },
+      desc: 'Opinionated project management OS combining roadmaps, sprints, and async video updates in one distraction-free workspace.',
+    },
+    {
+      name: 'Clarevault',
+      domain: 'clarevault.com',
+      initials: 'CV',
+      avatarGrad: ['#f43f5e', '#f97316'],
+      year: 2017,
+      funding: 122,
+      employees: 1090,
+      empColor: '#fb7185',
+      product: 'SecureDocs',
+      productColor: { bg: 'rgba(244,63,94,0.15)', text: '#fda4af' },
+      desc: 'Enterprise document security platform with zero-knowledge encryption, granular access controls, and full audit trails for compliance.',
+    },
+  ];
+
+  /* ── Render rows ─────────────────────────────────── */
+  function fundingStatus(f) {
+    if (f > 50)  return '#10b981';
+    if (f >= 10) return '#f59e0b';
+    return '#f43f5e';
+  }
+
+  function buildRows() {
+    const tbody = document.getElementById('tbody');
+    tbody.innerHTML = '';
+
+    const scoreOf = c => c.funding / 10 + c.employees / 100;
+    const ranked = [...companies].sort((a, b) => scoreOf(b) - scoreOf(a)).map(c => c.name);
+    const scorePalette = i => i < 2
+      ? { bg: 'rgba(16,185,129,0.15)',  text: '#10b981' }
+      : i < 3
+      ? { bg: 'rgba(245,158,11,0.15)',  text: '#f59e0b' }
+      : { bg: 'rgba(244,63,94,0.15)',   text: '#f43f5e' };
+
+    companies.forEach(c => {
+      const fundingPct = Math.round((c.funding / MAX_FUNDING) * 100);
+      const score = scoreOf(c).toFixed(1);
+      const sc = scorePalette(ranked.indexOf(c.name));
+      const empFormatted = c.employees >= 1000
+        ? (c.employees / 1000).toFixed(1).replace(/\.0$/, '') + 'k'
+        : c.employees.toString();
+
+      const tr = document.createElement('tr');
+      tr.dataset.search  = [c.name, c.domain, c.year, c.funding, c.product, c.desc].join(' ').toLowerCase();
+      tr.dataset.company = c.name;
+
+      tr.innerHTML = `
+        <td>
+          <div class="company-cell">
+            <div class="company-avatar" style="background:linear-gradient(135deg,${c.avatarGrad[0]},${c.avatarGrad[1]});color:#fff;">
+              ${c.initials}
+            </div>
+            <div>
+              <div class="company-name"><span class="status-dot" style="background:${fundingStatus(c.funding)}"></span>${c.name}</div>
+              <div class="company-domain">${c.domain}</div>
+            </div>
+          </div>
+        </td>
+        <td style="text-align:center"><span class="year-pill">${c.year}</span></td>
+        <td class="funding-cell">
+          <div class="funding-amount">$${c.funding}M</div>
+          <div class="funding-bar-track">
+            <div class="funding-bar-fill" style="width:${fundingPct}%"></div>
+          </div>
+        </td>
+        <td>
+          <span class="emp-badge">
+            <span class="emp-dot" style="background:${c.empColor}"></span>
+            ${empFormatted}
+          </span>
+        </td>
+        <td>
+          <span class="product-tag" style="background:${c.productColor.bg};color:${c.productColor.text}">
+            ${c.product}
+          </span>
+        </td>
+        <td><span class="product-tag" style="background:${sc.bg};color:${sc.text};font-variant-numeric:tabular-nums">${score}</span></td>
+        <td><div class="desc-cell">${c.desc}</div></td>
+      `;
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ── Search filter ───────────────────────────────── */
+  function applyFilter(query) {
+    const q = query.trim().toLowerCase();
+    const rows = document.querySelectorAll('#tbody tr');
+    let visible = 0;
+
+    rows.forEach(row => {
+      const match = !q || row.dataset.search.includes(q);
+      row.classList.toggle('hidden', !match);
+      if (match) visible++;
+    });
+
+    document.getElementById('result-count').textContent =
+      visible === 1 ? '1 company' : `${visible} companies`;
+    document.getElementById('empty-state').classList.toggle('visible', visible === 0);
+  }
+
+  document.getElementById('search').addEventListener('input', e => applyFilter(e.target.value));
+
+  /* ── Column sort ─────────────────────────────────── */
+  const colMap = {
+    name:      c => c.name,
+    year:      c => c.year,
+    funding:   c => c.funding,
+    employees: c => c.employees,
+    product:   c => c.product,
+    score:     c => c.funding / 10 + c.employees / 100,
+    desc:      c => c.desc,
+  };
+
+  let sortState = { col: null, asc: true };
+
+  document.querySelectorAll('th[data-col]').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (!colMap[col]) return;
+
+      if (sortState.col === col) {
+        sortState.asc = !sortState.asc;
+      } else {
+        sortState.col = col;
+        sortState.asc = true;
+      }
+
+      document.querySelectorAll('th[data-col]').forEach(h => {
+        h.classList.toggle('sorted', h.dataset.col === col);
+        const icon = h.querySelector('.sort-icon');
+        if (!icon) return;
+        if (h.dataset.col === col) {
+          icon.innerHTML = sortState.asc
+            ? '<path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".25"/>'
+            : '<path d="M5 2L8 5H2L5 2Z" fill="currentColor" opacity=".25"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor"/>';
+        } else {
+          icon.innerHTML = '<path d="M5 2L8 5H2L5 2Z" fill="currentColor"/><path d="M5 8L2 5H8L5 8Z" fill="currentColor" opacity=".4"/>';
+        }
+      });
+
+      companies.sort((a, b) => {
+        const va = colMap[col](a), vb = colMap[col](b);
+        if (typeof va === 'number') return sortState.asc ? va - vb : vb - va;
+        return sortState.asc
+          ? String(va).localeCompare(String(vb))
+          : String(vb).localeCompare(String(va));
+      });
+
+      buildRows();
+      applyFilter(document.getElementById('search').value);
+    });
+  });
+
+  /* ── Funding chart ───────────────────────────────── */
+  function buildChart() {
+    const sorted = [...companies].sort((a, b) => a.funding - b.funding);
+    const ctx = document.getElementById('fundingChart').getContext('2d');
+
+    new Chart(ctx, {
+      type: 'bar',
+      plugins: [ChartDataLabels],
+      data: {
+        labels: sorted.map(c => c.name),
+        datasets: [{
+          data: sorted.map(c => c.funding),
+          backgroundColor: sorted.map(c => c.avatarGrad[0] + 'bb'),
+          hoverBackgroundColor: sorted.map(c => c.avatarGrad[0]),
+          borderColor: sorted.map(c => c.avatarGrad[0]),
+          borderWidth: 0,
+          borderRadius: 6,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0d1a30',
+            borderColor: 'rgba(255,255,255,0.1)',
+            borderWidth: 1,
+            titleColor: '#f1f5f9',
+            titleFont: { family: 'Inter, sans-serif', size: 13, weight: '600' },
+            bodyColor: '#94a3b8',
+            bodyFont: { family: 'Inter, sans-serif', size: 12 },
+            padding: 12,
+            callbacks: { label: c => `  $${c.parsed.x}M total raised` }
+          },
+          datalabels: {
+            anchor: 'end',
+            align: 'end',
+            clamp: true,
+            color: '#94a3b8',
+            font: { family: 'Inter, sans-serif', size: 12, weight: '600' },
+            formatter: v => `$${v}M`,
+            padding: { left: 4 },
+          }
+        },
+        layout: { padding: { right: 48 } },
+        scales: {
+          x: {
+            min: 0,
+            max: 240,
+            grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+            border: { display: false },
+            ticks: {
+              color: '#64748b',
+              font: { family: 'Inter, sans-serif', size: 11 },
+              callback: v => `$${v}M`,
+              maxTicksLimit: 6,
+            }
+          },
+          y: {
+            grid: { display: false },
+            border: { display: false },
+            ticks: {
+              color: '#94a3b8',
+              font: { family: 'Inter, sans-serif', size: 13, weight: '500' },
+              padding: 8,
+            }
+          }
+        },
+        animation: { duration: 900, easing: 'easeOutQuart' }
+      }
+    });
+  }
+
+  /* ── Deep dive data ──────────────────────────────── */
+  const deepDiveData = {
+    Nexora: {
+      swot: {
+        strengths:     ['Leading AI churn prediction accuracy', 'Strong enterprise NRR at 118%', 'Proprietary deal-scoring model'],
+        weaknesses:    ['Dependent on third-party LLM APIs', 'Long enterprise sales cycles', 'High CAC in upmarket motion'],
+        opportunities: ['SMB market largely untapped', 'Vertical CRM expansions underway', 'International markets opening'],
+        threats:       ['Salesforce Einstein AI acceleration', 'Commoditization of AI features', 'Enterprise budget scrutiny'],
+      },
+      metrics: [
+        { label: 'ARR',       value: '$42M', change: '+38% YoY',    pos: true  },
+        { label: 'Customers', value: '320',  change: '+61 this yr', pos: true  },
+        { label: 'NRR',       value: '118%', change: '+4pp YoY',    pos: true  },
+      ],
+      timeline: [
+        { label: 'Seed',     year: 2018, amount: 2   },
+        { label: 'Series A', year: 2019, amount: 18  },
+        { label: 'Series B', year: 2021, amount: 60  },
+        { label: 'Series C', year: 2023, amount: 130 },
+      ],
+    },
+    Velostack: {
+      swot: {
+        strengths:     ['Strong open-source community', 'Best-in-class Kubernetes support', 'Low churn among power users'],
+        weaknesses:    ['Complex onboarding for SMBs', 'Narrow ICP limits TAM', 'Limited professional services'],
+        opportunities: ['Platform consolidation trend', 'SOC2 compliance tooling demand', 'Managed cloud tier launch'],
+        threats:       ['GitHub Actions feature expansion', 'AWS and GCP native tooling', 'Talent competition with FAANG'],
+      },
+      metrics: [
+        { label: 'ARR',       value: '$18M', change: '+52% YoY',     pos: true  },
+        { label: 'Customers', value: '890',  change: '+230 this yr', pos: true  },
+        { label: 'NRR',       value: '104%', change: '–2pp YoY',     pos: false },
+      ],
+      timeline: [
+        { label: 'Seed',     year: 2020, amount: 3  },
+        { label: 'Series A', year: 2021, amount: 25 },
+        { label: 'Series B', year: 2023, amount: 60 },
+      ],
+    },
+    Prismly: {
+      swot: {
+        strengths:     ['Natural-language query engine', 'Strong product-led growth motion', '1,200+ self-serve accounts'],
+        weaknesses:    ['Thin gross margins vs. incumbents', 'Limited enterprise governance', 'No mobile experience'],
+        opportunities: ['AI analytics add-on potential', 'Data democratization tailwind', 'Mid-market white space'],
+        threats:       ['Looker and Tableau price cuts', 'Snowflake BI features encroaching', 'Consolidation around existing stacks'],
+      },
+      metrics: [
+        { label: 'ARR',       value: '$29M',  change: '+44% YoY',     pos: true },
+        { label: 'Customers', value: '1,240', change: '+310 this yr', pos: true },
+        { label: 'NRR',       value: '112%',  change: '+1pp YoY',     pos: true },
+      ],
+      timeline: [
+        { label: 'Seed',     year: 2019, amount: 5   },
+        { label: 'Series A', year: 2020, amount: 30  },
+        { label: 'Series B', year: 2022, amount: 110 },
+      ],
+    },
+    Orbify: {
+      swot: {
+        strengths:     ['Async video cuts meeting overhead', 'Fastest-growing G2 category rating', 'Strong bottom-up adoption'],
+        weaknesses:    ['Smallest team in competitive space', 'No native time-tracking', 'Single-product revenue dependency'],
+        opportunities: ['Remote-first enterprise demand', 'Enterprise upsell via SSO and admin', 'API ecosystem for integrations'],
+        threats:       ['Notion, Linear, and Asana iteration speed', 'Microsoft Teams feature creep', 'Funding disadvantage vs. peers'],
+      },
+      metrics: [
+        { label: 'ARR',       value: '$8M',   change: '+91% YoY',     pos: true  },
+        { label: 'Customers', value: '2,100', change: '+800 this yr', pos: true  },
+        { label: 'NRR',       value: '98%',   change: '–1pp YoY',     pos: false },
+      ],
+      timeline: [
+        { label: 'Seed',     year: 2021, amount: 2  },
+        { label: 'Series A', year: 2023, amount: 50 },
+      ],
+    },
+    Clarevault: {
+      swot: {
+        strengths:     ['Deep compliance and audit moat', 'Fortune 500 customer relationships', 'Zero-knowledge encryption lead'],
+        weaknesses:    ['Legacy UI requires modernization', 'Slow innovation cycle vs. startups', 'High support-to-revenue ratio'],
+        opportunities: ['AI document summarization layer', 'Global data residency demand', 'Healthcare vertical expansion'],
+        threats:       ['Box and Dropbox enterprise push', 'Regulatory landscape shifts', 'In-house build trend at large firms'],
+      },
+      metrics: [
+        { label: 'ARR',       value: '$55M', change: '+22% YoY',    pos: true },
+        { label: 'Customers', value: '410',  change: '+35 this yr', pos: true },
+        { label: 'NRR',       value: '109%', change: '+2pp YoY',    pos: true },
+      ],
+      timeline: [
+        { label: 'Seed',     year: 2017, amount: 4  },
+        { label: 'Series A', year: 2018, amount: 18 },
+        { label: 'Series B', year: 2020, amount: 50 },
+        { label: 'Series C', year: 2022, amount: 50 },
+      ],
+    },
+  };
+
+  /* ── Drawer ──────────────────────────────────────── */
+  const swotMeta = [
+    { key: 'strengths',     label: 'Strengths',     color: '#10b981' },
+    { key: 'weaknesses',    label: 'Weaknesses',    color: '#f43f5e' },
+    { key: 'opportunities', label: 'Opportunities', color: '#3b82f6' },
+    { key: 'threats',       label: 'Threats',       color: '#f59e0b' },
+  ];
+
+  let deepDiveChart = null;
+
+  function openDrawer(company) {
+    const dd = deepDiveData[company.name];
+
+    const av = document.getElementById('ddAvatar');
+    av.textContent = company.initials;
+    av.style.background = `linear-gradient(135deg,${company.avatarGrad[0]},${company.avatarGrad[1]})`;
+    document.getElementById('ddName').textContent   = company.name;
+    document.getElementById('ddDomain').textContent = company.domain;
+
+    document.getElementById('ddSwot').innerHTML = swotMeta.map(s => `
+      <div class="swot-cell">
+        <div class="swot-cell-label" style="color:${s.color}">${s.label}</div>
+        <ul>${dd.swot[s.key].map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>`).join('');
+
+    document.getElementById('ddMetrics').innerHTML = dd.metrics.map(m => `
+      <div class="metric-card">
+        <div class="metric-val">${m.value}</div>
+        <div class="metric-lbl">${m.label}</div>
+        <div class="metric-chg" style="color:${m.pos ? '#10b981' : '#f43f5e'}">${m.change}</div>
+      </div>`).join('');
+
+    if (deepDiveChart) { deepDiveChart.destroy(); deepDiveChart = null; }
+    deepDiveChart = new Chart(
+      document.getElementById('timelineChart').getContext('2d'), {
+        type: 'bar',
+        plugins: [ChartDataLabels],
+        data: {
+          labels: dd.timeline.map(t => [t.label, t.year]),
+          datasets: [{
+            data: dd.timeline.map(t => t.amount),
+            backgroundColor: company.avatarGrad[0] + 'bb',
+            hoverBackgroundColor: company.avatarGrad[0],
+            borderRadius: 6,
+            borderWidth: 0,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0d1a30',
+              borderColor: 'rgba(255,255,255,0.1)',
+              borderWidth: 1,
+              titleColor: '#f1f5f9',
+              bodyColor: '#94a3b8',
+              callbacks: { label: c => ` $${c.raw}M raised` }
+            },
+            datalabels: {
+              anchor: 'end', align: 'end',
+              color: '#94a3b8',
+              font: { family: 'Inter, sans-serif', size: 11, weight: '600' },
+              formatter: v => `$${v}M`,
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: '#64748b', font: { family: 'Inter, sans-serif', size: 10 } }
+            },
+            y: {
+              min: 0,
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              border: { display: false },
+              ticks: { color: '#64748b', font: { family: 'Inter, sans-serif', size: 10 }, callback: v => `$${v}M` }
+            }
+          },
+          animation: { duration: 500, easing: 'easeOutQuart' }
+        }
+      }
+    );
+
+    document.getElementById('drawerOverlay').classList.add('open');
+    document.getElementById('drawer').classList.add('open');
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawerOverlay').classList.remove('open');
+    document.getElementById('drawer').classList.remove('open');
+  }
+
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+  document.getElementById('tbody').addEventListener('click', e => {
+    const row = e.target.closest('tr');
+    if (row) {
+      const company = companies.find(c => c.name === row.dataset.company);
+      if (company) openDrawer(company);
+    }
+  });
+
+  /* ── Init ────────────────────────────────────────── */
+  buildRows();
+  buildChart();
+
+  (function() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1c"/>
+      <stop offset="70%" stop-color="#0d1a30"/>
+      <stop offset="100%" stop-color="#0f2550"/>
+    </linearGradient>
+    <linearGradient id="hArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="hLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <filter id="hGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="hDot" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="200" fill="url(#hBg)"/>
+  <ellipse cx="960" cy="-20" rx="440" ry="170" fill="#1d4ed8" opacity="0.09"/>
+  <ellipse cx="80"  cy="220" rx="260" ry="130" fill="#065f46" opacity="0.07"/>
+  <g stroke="rgba(255,255,255,0.045)" stroke-width="1">
+    <line x1="0" y1="50"  x2="1200" y2="50"/>
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+  </g>
+  <g stroke="rgba(255,255,255,0.025)" stroke-width="1">
+    <line x1="240" y1="0" x2="240" y2="200"/>
+    <line x1="480" y1="0" x2="480" y2="200"/>
+    <line x1="720" y1="0" x2="720" y2="200"/>
+    <line x1="960" y1="0" x2="960" y2="200"/>
+  </g>
+  <polygon points="0,200 0,176 80,169 160,173 240,156 320,144 400,158 480,136 560,120 640,133 720,106 800,92 880,103 960,76 1040,60 1120,46 1200,34 1200,200" fill="url(#hArea)"/>
+  <polyline points="0,187 80,182 160,185 240,174 320,166 400,172 480,157 560,146 640,154 720,134 800,122 880,130 960,108 1040,94 1120,82 1200,74"
+    fill="none" stroke="#10b981" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/>
+  <polyline points="0,176 80,169 160,173 240,156 320,144 400,158 480,136 560,120 640,133 720,106 800,92 880,103 960,76 1040,60 1120,46 1200,34"
+    fill="none" stroke="url(#hLine)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#hGlow)"/>
+  <circle cx="400"  cy="158" r="3" fill="#60a5fa" opacity="0.55"/>
+  <circle cx="720"  cy="106" r="3" fill="#60a5fa" opacity="0.55"/>
+  <circle cx="960"  cy="76"  r="3" fill="#60a5fa" opacity="0.55"/>
+  <circle cx="1200" cy="34"  r="7" fill="#3b82f6" filter="url(#hDot)" opacity="0.75"/>
+  <circle cx="1200" cy="34"  r="3" fill="#bfdbfe"/>
+  <circle cx="1200" cy="74"  r="4" fill="#10b981" opacity="0.6"/>
+  <circle cx="1200" cy="74"  r="2" fill="#6ee7b7"/>
+</svg>`;
+    document.getElementById('heroImg').src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  })();
+</script>
+</body>
+</html>
